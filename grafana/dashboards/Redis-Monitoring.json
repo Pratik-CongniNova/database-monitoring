@@ -1,0 +1,121 @@
+{
+  "uid": "redis-monitoring",
+  "title": "Redis Monitoring Dashboard",
+  "tags": ["redis", "database", "monitoring"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Redis Availability",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [{"expr": "redis_up", "legendFormat": "Redis UP"}]
+    },
+    {
+      "id": 2,
+      "title": "Redis Uptime",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [{"expr": "redis_uptime_in_seconds", "legendFormat": "Uptime"}],
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []}
+    },
+    {
+      "id": 3,
+      "title": "Memory Usage",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [
+        {"expr": "redis_memory_used_bytes", "legendFormat": "Used Memory"},
+        {"expr": "redis_memory_max_bytes", "legendFormat": "Max Memory"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []}
+    },
+    {
+      "id": 4,
+      "title": "Connected Clients",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 6, "x": 0, "y": 4},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [{"expr": "redis_connected_clients", "legendFormat": "Clients"}]
+    },
+    {
+      "id": 5,
+      "title": "Operations Per Second",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 6, "x": 6, "y": 4},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [{"expr": "rate(redis_commands_processed_total[5m])", "legendFormat": "Ops/sec"}]
+    },
+    {
+      "id": 6,
+      "title": "Cache Hit / Miss",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [
+        {"expr": "rate(redis_keyspace_hits_total[5m])", "legendFormat": "Hits/sec"},
+        {"expr": "rate(redis_keyspace_misses_total[5m])", "legendFormat": "Misses/sec"}
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Network Traffic",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [
+        {"expr": "rate(redis_net_input_bytes_total[5m])", "legendFormat": "Input"},
+        {"expr": "rate(redis_net_output_bytes_total[5m])", "legendFormat": "Output"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "Bps"}, "overrides": []}
+    },
+    {
+      "id": 8,
+      "title": "Evicted / Expired Keys",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [
+        {"expr": "rate(redis_evicted_keys_total[5m])", "legendFormat": "Evicted"},
+        {"expr": "rate(redis_expired_keys_total[5m])", "legendFormat": "Expired"}
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Redis CPU Usage",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 20},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [
+        {"expr": "rate(redis_cpu_user_seconds_total[5m])", "legendFormat": "User CPU"},
+        {"expr": "rate(redis_cpu_sys_seconds_total[5m])", "legendFormat": "System CPU"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "percentunit"}, "overrides": []}
+    },
+    {
+      "id": 10,
+      "title": "Persistence Health",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 12, "x": 12, "y": 24},
+      "datasource": {"type": "prometheus", "uid": "ag84ytgu27rb4a"},
+      "targets": [
+        {"expr": "redis_aof_last_write_status", "legendFormat": "AOF Write Status"},
+        {"expr": "redis_rdb_last_bgsave_status", "legendFormat": "RDB Save Status"}
+      ]
+    }
+  ],
+  "templating": {"list": []},
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1
+}
