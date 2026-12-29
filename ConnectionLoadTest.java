@@ -1,17 +1,17 @@
 import java.io.Console;
+import java.util.Arrays;
 import java.util.concurrent.*;
 
 public class ConnectionLoadTest {
     public static void main(String[] args) throws Exception {
         Console console = System.console();
-
         if (console == null) {
             throw new IllegalStateException("Run from an interactive terminal.");
         }
 
         char[] passwordChars = console.readPassword("Enter appuser database password: ");
         final String password = new String(passwordChars);
-        java.util.Arrays.fill(passwordChars, '\0');
+        Arrays.fill(passwordChars, '\0');
 
         int clients = 10;
         ExecutorService executor = Executors.newFixedThreadPool(clients);
@@ -35,8 +35,7 @@ public class ConnectionLoadTest {
 
                     Process process = pb.start();
                     int exit = process.waitFor();
-                    System.out.println("Client " + id +
-                        (exit == 0 ? ": SUCCESS" : ": FAILED"));
+                    System.out.println("Client " + id + (exit == 0 ? ": SUCCESS" : ": FAILED"));
                 } catch (Exception e) {
                     System.out.println("Client " + id + ": FAILED - " + e.getMessage());
                 }
@@ -46,10 +45,9 @@ public class ConnectionLoadTest {
         ready.await();
         System.out.println("All clients ready. Starting test...");
         start.countDown();
+
         executor.shutdown();
         executor.awaitTermination(70, TimeUnit.SECONDS);
-
         System.out.println("Connection test finished.");
     }
 }
-
