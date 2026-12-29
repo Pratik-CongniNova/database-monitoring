@@ -1,6 +1,3 @@
-# Java compiled files
-*.class
-
 # Environment and secrets
 .env
 .env.*
@@ -8,12 +5,12 @@
 *.pem
 *.key
 
+# Java compiled files
+*.class
+
 # Logs
 *.log
 
-# IDE files
-.idea/
-.vscode/
-
-# Sensitive Alertmanager configuration
-alertmanager/alertmanager.yml
+# Backup files
+*.backup
+grafana-backup-*/

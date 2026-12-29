@@ -102,3 +102,59 @@ groups:
         annotations:
           summary: "Long-running database activity"
           description: "Maximum active transaction duration is above 60 seconds."
+
+  - name: redis-alerts
+    rules:
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Redis is unavailable"
+          description: "Redis Exporter cannot connect to Redis."
+
+      - alert: RedisHighMemoryUsage
+        expr: (redis_memory_used_bytes / redis_memory_max_bytes) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Redis memory usage"
+          description: "Redis memory utilization is above 85%."
+
+      - alert: RedisPersistenceFailure
+        expr: redis_aof_last_write_status == 0 or redis_rdb_last_bgsave_status == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Redis persistence failure"
+          description: "Redis reports an AOF write or RDB save failure."
+
+      - alert: RedisEvictedKeys
+        expr: increase(redis_evicted_keys_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Redis keys evicted"
+          description: "Redis has evicted keys during the last 5 minutes."
+
+      - alert: RedisHighConnections
+        expr: (redis_connected_clients / redis_config_maxclients) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Redis connection count"
+          description: "Redis client connections are above 80% of configured maximum."
+
+      - alert: RedisExporterDown
+        expr: up{job="redis_exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Redis Exporter is unavailable"
+          description: "Prometheus cannot scrape the Redis Exporter."
